@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainBrawl: Round 1 (Holo)</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <style>
+        :root {
+            /* Themes */
+            --theme-pop: #ff007f;
+            --theme-gk: #00b0ff;
+            --theme-logic: #ffbf00;
+
+            --active-color: var(--theme-pop);
+            /* Dynamic */
+
+            /* Glass System */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            /* Very subtle fill */
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-highlight: rgba(255, 255, 255, 0.3);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            --glass-blur: blur(12px);
+
+            --text-main: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            /* Deep Space Background */
+            background: radial-gradient(circle at 50% -20%, #001e3c, #000000 80%), #000;
+            color: var(--text-main);
+            perspective: 2000px;
+            /* Global depth */
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        .nav-btn,
+        .grid-box,
+        .action-btn {
+            font-family: 'Montserrat', sans-serif !important;
+        }
+
+        /* --- UTILS --- */
+        .hidden {
+            display: none !important;
+        }
+
+        .full-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- GLASS COMPONENTS --- */
+        .holo-glass {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Header (Holo-Strip) */
+        #holo-header {
+            width: 100%;
+            height: 90px;
+            /* Fixed Height */
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+
+            /* Visual Masterpiece: Laser Beam Border */
+            background: rgba(0, 10, 30, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, transparent, #00b0ff, transparent) 1;
+            box-shadow: 0 4px 20px rgba(0, 176, 255, 0.2);
+            z-index: 100;
+        }
+
+        .header-logo-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .header-center {
+            text-align: center;
+        }
+
+        .header-center h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            /* Gradient Text */
+            background: linear-gradient(to right, #00b0ff, #00e676);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 5px rgba(0, 230, 118, 0.4));
+            margin-bottom: 0;
+            line-height: 1;
+        }
+
+        .header-center h2 {
+            font-size: 1rem;
+            color: var(--active-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        /* Navigation (Holo-Blocks) */
+        #holo-nav {
+            width: 100%;
+            height: 60px;
+            /* User Req: Medium Height */
+            display: flex;
+            gap: 10px;
+            padding: 0 20px;
+            margin-top: 10px;
+            /* Reduced space */
+            z-index: 90;
+            flex-shrink: 0;
+        }
+
+        .nav-block {
+            flex: 1 1 0px;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            /* Compact Text */
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            color: var(--text-dim);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .nav-block:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-block.active {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.0));
+            border: 1px solid var(--active-color);
+            box-shadow: 0 0 20px var(--active-color), inset 0 0 10px var(--glass-highlight);
+            text-shadow: 0 0 10px var(--active-color);
+        }
+
+        /* Shimmer Effect on Active */
+        .nav-block.active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            20% {
+                left: 100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* --- MAIN STAGE --- */
+        #stage {
+            flex-grow: 1;
+            width: 100%;
+            padding: 20px;
+            /* Reduced padding from 20px */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            /* Ensure nothing spills */
+        }
+
+        /* 3D Tilt Cards */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.1s ease-out;
+            /* Super fast for mouse follow */
+        }
+
+        /* Difficulty Selection */
+        #difficulty-view {
+            display: flex;
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .diff-card {
+            flex: 1;
+            /* Equal sizing */
+            max-width: 350px;
+            height: 60%;
+            min-height: 250px;
+            /* Ensure visibility */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border-radius: 16px;
+
+            /* Power Card Base */
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Power Variants */
+        .diff-easy {
+            border-color: #00e676;
+        }
+
+        .diff-med {
+            border-color: #2979ff;
+        }
+
+        .diff-hard {
+            border-color: #ff1744;
+        }
+
+        /* Charge Effect (Hover) */
+        .diff-easy:hover {
+            box-shadow: 0 0 30px #00e676;
+            border-color: #00e676;
+            animation: pulse-green 1.5s infinite alternate;
+        }
+
+        .diff-easy:hover h2,
+        .diff-easy:hover p {
+            color: #00e676 !important;
+            text-shadow: 0 0 10px #00e676;
+        }
+
+        .diff-med:hover {
+            box-shadow: 0 0 30px #2979ff;
+            border-color: #2979ff;
+            animation: pulse-blue 1.5s infinite alternate;
+        }
+
+        .diff-med:hover h2,
+        .diff-med:hover p {
+            color: #2979ff !important;
+            text-shadow: 0 0 10px #2979ff;
+        }
+
+        .diff-hard:hover {
+            box-shadow: 0 0 30px #ff1744;
+            border-color: #ff1744;
+            animation: pulse-red 1.5s infinite alternate;
+        }
+
+        .diff-hard:hover h2,
+        .diff-hard:hover p {
+            color: #ff1744 !important;
+            text-shadow: 0 0 10px #ff1744;
+        }
+
+        @keyframes pulse-green {
+            from {
+                box-shadow: 0 0 20px #00e676;
+            }
+
+            to {
+                box-shadow: 0 0 40px #00e676, 0 0 10px #fff;
+            }
+        }
+
+        @keyframes pulse-blue {
+            from {
+                box-shadow: 0 0 20px #2979ff;
+            }
+
+            to {
+                box-shadow: 0 0 40px #2979ff, 0 0 10px #fff;
+            }
+        }
+
+        @keyframes pulse-red {
+            from {
+                box-shadow: 0 0 20px #ff1744;
+            }
+
+            to {
+                box-shadow: 0 0 40px #ff1744, 0 0 10px #fff;
+            }
+        }
+
+        .diff-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+            transform: translateZ(30px);
+        }
+
+        .diff-card p {
+            color: var(--text-dim);
+            transform: translateZ(20px);
+        }
+
+        .diff-card .pts {
+            color: var(--active-color);
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-weight: 800;
+            transform: translateZ(40px);
+        }
+
+        /* Grid Interface */
+        #grid-view {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 Columns */
+            gap: 20px;
+            /* Reduced Gap */
+            width: 80%;
+            /* Constrain width */
+            max-width: 1000px;
+            margin: auto;
+            /* Center Horizontal */
+            align-content: center;
+            /* Center Vertical */
+            justify-content: center;
+        }
+
+        .grid-tile {
+            position: relative;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            /* Adjusted font size */
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+
+            aspect-ratio: 1.5 / 1;
+            /* WIDER RECTANGLE for vertical fit */
+            width: 100%;
+            /* Fill Grid Cell */
+
+            /* Glass */
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+
+            /* 3D Text */
+            transform-style: preserve-3d;
+        }
+
+        .grid-tile span {
+            transform: translateZ(20px);
+        }
+
+        .grid-tile:hover {
+            border-color: var(--active-color);
+            box-shadow: 0 0 30px var(--active-color);
+        }
+
+        .grid-tile.used {
+            opacity: 0.3;
+            background: rgba(0, 0, 0, 0.5);
+            border-color: #333;
+            color: #555;
+            pointer-events: none;
+            cursor: default;
+            transform: none !important;
+            /* No tilt */
+            box-shadow: inset 0 0 20px #000;
+        }
+
+        /* Question View */
+        #question-view {
+            width: 90%;
+            height: 80%;
+            /* Reduced to fit better */
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            /* Start from top */
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+
+            /* Heavy Glass */
+            background: rgba(10, 20, 30, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.4s ease-out;
+        }
+
+        #question-view.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .q-text {
+            flex-grow: 1;
+            /* Fill available space */
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            /* Auto-Scaling Font */
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.25;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            transform: translateZ(50px);
+            margin-bottom: 20px;
+        }
+
+        .timer-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--active-color);
+            box-shadow: 0 0 20px var(--active-color);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        /* Controls */
+        .controls {
+            margin-top: auto;
+            /* PIN TO BOTTOM */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            /* Reduced Gap */
+            padding-bottom: 5px;
+        }
+
+        .ans-text {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: var(--active-color);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.3s;
+            min-height: 3rem;
+            /* Reserve space */
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            /* FIXED: Added Spacing */
+        }
+
+        .ans-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .holo-btn {
+            width: 260px;
+            /* FIXED WIDTH */
+            height: 55px;
+            /* Slightly smaller */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 1.1rem;
+            background: transparent;
+            border: 2px solid var(--active-color);
+            color: var(--active-color);
+            text-transform: uppercase;
+            font-weight: 800;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.2s;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .holo-btn:hover {
+            background: var(--active-color);
+            color: #000;
+            box-shadow: 0 0 40px var(--active-color);
+        }
+
+        /* Confetti */
+        #confetti {
+            position: absolute;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+        }
+
+        .back-local {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 50;
+        }
+
+        .back-local:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="confetti"></div>
+
+    <!-- HOLO HEADER -->
+    <header id="holo-header">
+        <div class="header-logo-container">
+            <img src="new_logo.png" class="header-logo" alt="GL Logo">
+        </div>
+        <div class="header-center">
+            <h1>Treasure Hunt</h1>
+            <h2>Round 1: BrainBrawl</h2>
+        </div>
+        <div class="header-logo-container">
+            <img src="lattitude_logo.jpg" class="header-logo" alt="Lattitude Logo">
+        </div>
+    </header>
+
+    <!-- HOLO NAV -->
+    <nav id="holo-nav">
+        <div class="nav-block holo-glass active" onclick="setGenre('pop')">Pop Culture</div>
+        <div class="nav-block holo-glass" onclick="setGenre('gk')">GK Lite</div>
+        <div class="nav-block holo-glass" onclick="setGenre('logic')">Logic</div>
+    </nav>
+
+    <!-- STAGE -->
+    <main id="stage">
+
+        <!-- Difficulty -->
+        <div id="difficulty-view">
+            <div class="diff-card tilt-card diff-easy" onclick="setDiff('easy')">
+                <h2>Easy</h2>
+                <p>15 Seconds</p>
+                <p class="pts">+25 Pts</p>
+            </div>
+            <div class="diff-card tilt-card diff-med" onclick="setDiff('medium')">
+                <h2>Medium</h2>
+                <p>30 Seconds</p>
+                <p class="pts">+50 Pts</p>
+            </div>
+            <div class="diff-card tilt-card diff-hard" onclick="setDiff('hard')">
+                <h2>Hard</h2>
+                <p>45 Seconds</p>
+                <p class="pts">+100 Pts</p>
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <div id="grid-view" class="hidden">
+            <div class="back-local" onclick="showDiff()">← Back</div>
+            <!-- Dynamic Tiles -->
+        </div>
+
+        <!-- Question -->
+        <div id="question-view" class="holo-glass hidden">
+            <div class="timer-bar" id="timer"></div>
+            <div class="q-text" id="q-text">Question Text</div>
+            <div class="controls">
+                <div class="ans-text" id="a-text">Answer Text</div>
+                <button class="holo-btn" id="reveal-btn" onclick="reveal()">Reveal</button>
+                <button class="holo-btn hidden" id="done-btn" onclick="closeQ()">Continue</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- 1. CONFIG & DATA ---
+        const colors = {
+            pop: '#ff007f',
+            gk: '#00b0ff',
+            logic: '#ffbf00'
+        };
+
+        const database = {
+            pop: {
+                easy: [
+                    { q: "Which movie features the character “Jordan Belfort”?", a: "What is The Wolf of Wall Street?" },
+                    { q: "Who is the singer of “Levitating”?", a: "Who is Dua Lipa?" },
+                    { q: "Which Korean series popularized the “Red Light, Green Light” scene?", a: "What is Squid Game?" },
+                    { q: "Who played the role of Joker in “Joker” (2019)?", a: "Who is Joaquin Phoenix?" },
+                    { q: "Which Indian rapper is known for the song “Apna Time Aayega”?", a: "Who is Divine?" },
+                    { q: "Which movie features the character “Shuri”?", a: "What is Black Panther?" },
+                    { q: "Which OTT platform released “Mirzapur”?", a: "What is Amazon Prime Video?" },
+                    { q: "Who is the lead star of “John Wick”?", a: "Who is Keanu Reeves?" },
+                    { q: "Which band created the album “A Rush of Blood to the Head”?", a: "Who is Coldplay?" },
+                    { q: "Which Bollywood film features the dialogue “How’s the Josh”?", a: "What is Uri: The Surgical Strike?" },
+                    { q: "Who played Steve Rogers/Captain America in the MCU?", a: "Who is Chris Evans?" },
+                    { q: "Which show features the fictional coffee shop “Central Perk”?", a: "What is Friends?" }
+                ],
+                medium: [
+                    { q: "Which director made the movie “Oppenheimer”?", a: "Who is Christopher Nolan?" },
+                    { q: "Which anime features the Pirate King goal and a rubber-bodied protagonist?", a: "What is One Piece?" },
+                    { q: "Which Indian film won the Best International Feature nomination at the Oscars (2021)?", a: "What is Writing With Fire?" },
+                    { q: "Which singer performed “Bad Guy”?", a: "Who is Billie Eilish?" },
+                    { q: "Which movie features the character “Arthur Fleck”?", a: "What is Joker?" },
+                    { q: "Who created the show “Dark”?", a: "Who are Baran bo Odar and Jantje Friese?" },
+                    { q: "Which franchise features the Elder Wand?", a: "What is Harry Potter?" },
+                    { q: "Which Bollywood movie is inspired by mathematician Anand Kumar?", a: "What is Super 30?" },
+                    { q: "Which superhero is also known as the “Scarlet Speedster”?", a: "Who is The Flash?" },
+                    { q: "Which Indian actress starred in “Piku” alongside Amitabh Bachchan?", a: "Who is Deepika Padukone?" },
+                    { q: "What is the first feature film of Rajkummar Rao as a lead?", a: "What is Shahid?" },
+                    { q: "Which South Korean group released the album “Map of the Soul: 7”?", a: "Who is BTS?" }
+                ],
+                hard: [
+                    { q: "Which film won the Palme d’Or at Cannes in 2019?", a: "What is Parasite?" },
+                    { q: "Who composed the soundtrack for “Interstellar”?", a: "Who is Hans Zimmer?" },
+                    { q: "Which anime includes the Philosopher’s Stone as a central theme?", a: "What is Fullmetal Alchemist?" },
+                    { q: "Who played the lead in the film “Whiplash”?", a: "Who is Miles Teller?" },
+                    { q: "Which show features the fictional island of “Krakatoa” and the Hawkins Lab?", a: "What is Stranger Things?" },
+                    { q: "What is the highest-grossing Indian film of all time (as of 2024)?", a: "What is Dangal?" },
+                    { q: "Which film introduced the character “Anton Chigurh”?", a: "What is No Country for Old Men?" },
+                    { q: "Who directed the film “Gully Boy”?", a: "Who is Zoya Akhtar?" },
+                    { q: "Which 2014 sci-fi film features five factions like Dauntless and Erudite?", a: "What is Divergent?" },
+                    { q: "Which actor starred in “Nightcrawler” as Louis Bloom?", a: "Who is Jake Gyllenhaal?" },
+                    { q: "What is the first anime to win an Oscar?", a: "What is Spirited Away?" },
+                    { q: "Who created the hit show “Peaky Blinders”?", a: "Who is Steven Knight?" }
+                ]
+            },
+            gk: {
+                easy: [
+                    { q: "Which country is famous for the Great Barrier Reef?", a: "What is Australia?" },
+                    { q: "Which river flows through Paris?", a: "What is the Seine?" },
+                    { q: "Which city is home to the Burj Khalifa?", a: "What is Dubai?" },
+                    { q: "Which Indian city is known as the Pink City?", a: "What is Jaipur?" },
+                    { q: "Which continent is the largest in the world?", a: "What is Asia?" },
+                    { q: "Which festival marks the harvest season in Tamil Nadu?", a: "What is Pongal?" },
+                    { q: "Which country uses the currency “Euro”?", a: "What is the European Union?" },
+                    { q: "What is the national bird of India?", a: "What is the peacock?" },
+                    { q: "Which animal is the largest mammal on Earth?", a: "What is the blue whale?" },
+                    { q: "Where is the Eiffel Tower located?", a: "Where is Paris?" },
+                    { q: "What is the capital of Canada?", a: "What is Ottawa?" },
+                    { q: "Which Indian state is famous for tea plantations in Darjeeling?", a: "What is West Bengal?" }
+                ],
+                medium: [
+                    { q: "Which strait separates India and Sri Lanka?", a: "What is the Palk Strait?" },
+                    { q: "Which is the largest freshwater lake in India?", a: "What is Wular Lake?" },
+                    { q: "Which planet has the Great Red Spot?", a: "What is Jupiter?" },
+                    { q: "Who was the first woman Prime Minister of India?", a: "Who is Indira Gandhi?" },
+                    { q: "Which global city is known as the “City of Skyscrapers”?", a: "What is New York City?" },
+                    { q: "Which sport uses terms like “love”, “deuce” and “ace”?", a: "What is tennis?" },
+                    { q: "Which monument is also known as the “Symbol of Love”?", a: "What is the Taj Mahal?" },
+                    { q: "Which country is the largest producer of coffee?", a: "What is Brazil?" },
+                    { q: "Where is the headquarters of UNESCO located?", a: "Where is Paris?" },
+                    { q: "Which Indian state is known as the Land of Five Rivers?", a: "What is Punjab?" },
+                    { q: "What is the hardest natural substance on Earth?", a: "What is diamond?" },
+                    { q: "Which island nation lies south of India?", a: "What is Sri Lanka?" }
+                ],
+                hard: [
+                    { q: "Which African lake is the source of the Nile?", a: "What is Lake Victoria?" },
+                    { q: "Which is the southernmost point of India (excluding disputed territories)?", a: "What is Indira Point?" },
+                    { q: "Which atmospheric layer contains the ozone layer?", a: "What is the stratosphere?" },
+                    { q: "Which European capital lies on both sides of the Danube River?", a: "What is Budapest?" },
+                    { q: "Which country has the city “Reykjavik”?", a: "What is Iceland?" },
+                    { q: "Who discovered the structure of DNA along with Watson?", a: "Who is Francis Crick?" },
+                    { q: "Which Indian scientist is known as the “Missile Man of India”?", a: "Who is A.P.J. Abdul Kalam?" },
+                    { q: "Which ocean current is responsible for Europe’s mild climate?", a: "What is the Gulf Stream?" },
+                    { q: "Which ancient wonder was located in Babylon?", a: "What are the Hanging Gardens?" },
+                    { q: "Which country has the city “Valletta”?", a: "What is Malta?" },
+                    { q: "What is the deepest lake in the world?", a: "What is Lake Baikal?" },
+                    { q: "Which mountain range forms the natural border between Spain and France?", a: "What are the Pyrenees?" }
+                ]
+            },
+            logic: {
+                easy: [
+                    { q: "What has keys but can’t open locks, yet can create music?", a: "What is a piano?" },
+                    { q: "What gets sharper the more you use it but isn’t a knife?", a: "What is your brain?" },
+                    { q: "What has many legs but cannot walk?", a: "What is a table?" },
+                    { q: "What is full of holes but still holds water?", a: "What is a sponge?" },
+                    { q: "What comes down but never goes up?", a: "What is rain?" },
+                    { q: "What has one voice but becomes many when echoed?", a: "What is sound?" },
+                    { q: "What has a bed but never sleeps?", a: "What is a river?" },
+                    { q: "What has a spine but no bones?", a: "What is a book?" },
+                    { q: "What gets shorter as it grows older?", a: "What is a candle?" },
+                    { q: "What can fill a room but takes up no physical space?", a: "What is light?" },
+                    { q: "What has roots but no leaves?", a: "What is a tooth?" },
+                    { q: "What has a crown but no kingdom?", a: "What is a tooth?" }
+                ],
+                medium: [
+                    { q: "What moves faster: heat or cold?", a: "What is heat? (Because you can catch a cold.)" },
+                    { q: "I build up but never break down. What am I?", a: "What is age?" },
+                    { q: "What can run but can’t walk, has a mouth but cannot talk, and has a bed but cannot sleep?", a: "What is a river?" },
+                    { q: "What begins with an E, ends with an E, but has only one letter?", a: "What is an envelope?" },
+                    { q: "I am taken from a mine and shut in a wooden case. Who am I?", a: "What is pencil lead?" },
+                    { q: "What has 88 keys but can’t open a single door?", a: "What is a piano?" },
+                    { q: "The more there is of me, the less you see. What am I?", a: "What is darkness?" },
+                    { q: "I can be cracked, made, told, and played. What am I?", a: "What is a joke?" },
+                    { q: "What has rivers but no water, mountains but no rock?", a: "What is a map?" },
+                    { q: "What has a heart that doesn’t beat?", a: "What is an artichoke?" },
+                    { q: "What turns everything around but doesn’t move?", a: "What is a mirror?" },
+                    { q: "What disappears as soon as you say its name?", a: "What is silence?" }
+                ],
+                hard: [
+                    { q: "I have cities, but no houses. I have water, but no fish. Who am I?", a: "What is a map?" },
+                    { q: "What has no life but can die?", a: "What is a battery?" },
+                    { q: "What flies forever but never moves?", a: "What is time?" },
+                    { q: "What gets bigger the more you take away from it?", a: "What is a hole?" },
+                    { q: "What has no beginning, no end, yet is not eternal?", a: "What is a circle?" },
+                    { q: "You see me once in a minute, twice in a moment, but never in a thousand years.", a: "What is the letter M?" },
+                    { q: "What has three feet but cannot walk?", a: "What is a yardstick?" },
+                    { q: "What has a tongue but cannot talk?", a: "What is a shoe?" },
+                    { q: "I shrink smaller every time I take a bath. What am I?", a: "What is a bar of soap?" },
+                    { q: "The more you take, the more you leave behind.", a: "What are footsteps?" },
+                    { q: "I can only live where there is light, but I die in the dark.", a: "What is a shadow?" },
+                    { q: "I am not alive but grow; I don’t have lungs but need air.", a: "What is fire?" }
+                ]
+            }
+        };
+
+        let state = {
+            genre: 'pop',
+            diff: null,
+            used: JSON.parse(localStorage.getItem('holo_used')) || {}
+        };
+
+        const timerConfig = { easy: 15, medium: 30, hard: 45 };
+        let timerInt;
+        let lottieAnim = null;
+
+        // --- 2. GAME LOGIC ---
+        function setGenre(g) {
+            state.genre = g;
+
+            // UI Update
+            document.querySelectorAll('.nav-block').forEach((el, idx) => {
+                const keys = ['pop', 'gk', 'logic'];
+                el.classList.toggle('active', keys[idx] === g);
+            });
+
+            // Set Color
+            document.documentElement.style.setProperty('--active-color', colors[g]);
+
+            showDiff();
+        }
+
+        function showDiff() {
+            document.getElementById('difficulty-view').classList.remove('hidden');
+            document.getElementById('grid-view').classList.add('hidden');
+            document.getElementById('question-view').classList.remove('active');
+            setTimeout(() => document.getElementById('question-view').classList.add('hidden'), 400);
+
+            enableTilt(); // Re-enable 3D
+        }
+
+        function setDiff(d) {
+            state.diff = d;
+            renderGrid();
+            document.getElementById('difficulty-view').classList.add('hidden');
+            document.getElementById('grid-view').classList.remove('hidden');
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('grid-view');
+            // Keep back button
+            const backBtn = grid.querySelector('.back-local');
+            grid.innerHTML = '';
+            grid.appendChild(backBtn);
+
+            const qList = database[state.genre][state.diff];
+
+            qList.forEach((_, idx) => {
+                const tile = document.createElement('div');
+                tile.className = 'tile grid-tile tilt-card';
+                tile.innerHTML = `<span>${idx + 1}</span>`;
+
+                const key = `${state.genre}-${state.diff}-${idx}`;
+                if (state.used[key]) {
+                    tile.classList.add('used');
+                    tile.classList.remove('tilt-card');
+                } else {
+                    tile.onclick = () => showQuestion(idx);
+                }
+
+                grid.appendChild(tile);
+            });
+
+            enableTilt(); // Attach events to new tiles
+        }
+
+        let currQ = 0;
+        function showQuestion(idx) {
+            currQ = idx;
+            const qData = database[state.genre][state.diff][idx];
+
+            document.getElementById('q-text').innerText = qData.q;
+            document.getElementById('a-text').innerText = qData.a;
+            document.getElementById('a-text').classList.remove('visible');
+
+            document.getElementById('reveal-btn').classList.remove('hidden');
+            document.getElementById('done-btn').classList.add('hidden');
+
+            // View Swap
+            document.getElementById('grid-view').classList.add('hidden');
+            const qView = document.getElementById('question-view');
+            qView.classList.remove('hidden');
+
+            requestAnimationFrame(() => qView.classList.add('active'));
+
+            // Timer
+            const bar = document.getElementById('timer');
+            const time = timerConfig[state.diff];
+            bar.style.transition = 'none';
+            bar.style.width = '100%';
+
+            setTimeout(() => {
+                bar.style.transition = `width ${time}s linear`;
+                bar.style.width = '0%';
+            }, 100);
+
+            if (lottieAnim) lottieAnim.stop();
+        }
+
+        function reveal() {
+            document.getElementById('timer').style.transition = 'none'; // Stop timer
+            document.getElementById('a-text').classList.add('visible');
+            document.getElementById('reveal-btn').classList.add('hidden');
+            document.getElementById('done-btn').classList.remove('hidden');
+
+            // Save state
+            const key = `${state.genre}-${state.diff}-${currQ}`;
+            state.used[key] = true;
+            localStorage.setItem('holo_used', JSON.stringify(state.used));
+
+            // Confetti
+            if (lottieAnim) {
+                lottieAnim.goToAndPlay(0, true);
+            }
+        }
+
+        function closeQ() {
+            showDiff(); // Or back to grid? Let's go to grid
+            setDiff(state.diff);
+        }
+
+        // --- 3. 3D TILT ENGINE ---
+        function enableTilt() {
+            const cards = document.querySelectorAll('.tilt-card');
+
+            cards.forEach(card => {
+                card.addEventListener('mousemove', handleTilt);
+                card.addEventListener('mouseleave', resetTilt);
+            });
+        }
+
+        function handleTilt(e) {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -15; // Max 15deg
+            const rotateY = ((x - centerX) / centerX) * 15;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+        }
+
+        function resetTilt(e) {
+            e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+        }
+
+        // --- INIT ---
+        window.addEventListener('load', () => {
+            setGenre('pop');
+
+            // Lottie
+            lottieAnim = lottie.loadAnimation({
+                container: document.getElementById('confetti'),
+                renderer: 'svg', loop: false, autoplay: false, path: 'Confetti.json'
+            });
+        });
+
+    </script>
+</body>
+
+</html>
