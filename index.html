@@ -803,32 +803,33 @@
                     { q: "I can only live where there is light, but I die in the dark.", a: "What is a shadow?" },
                     { q: "I am not alive but grow; I don’t have lungs but need air.", a: "What is fire?" }
                 ]
-            },
+            }
+        };
 
-            let state = {
-                genre: 'pop',
-                diff: null,
-                used: JSON.parse(localStorage.getItem('holo_used')) || {}
-            };
+        let state = {
+            genre: 'pop',
+            diff: null,
+            used: JSON.parse(localStorage.getItem('holo_used')) || {}
+        };
 
-            const timerConfig = { easy: 15, medium: 30, hard: 45 };
-            let timerInt;
-            let lottieAnim = null;
+        const timerConfig = { easy: 15, medium: 30, hard: 45 };
+        let timerInt;
+        let lottieAnim = null;
 
-            // --- 2. GAME LOGIC ---
-            function setGenre(g) {
-                state.genre = g;
+        // --- 2. GAME LOGIC ---
+        function setGenre(g) {
+            state.genre = g;
 
-        // UI Update
-        document.querySelectorAll('.nav-block').forEach((el, idx) => {
-            const keys = ['pop', 'gk', 'logic'];
-            el.classList.toggle('active', keys[idx] === g);
-        });
+            // UI Update
+            document.querySelectorAll('.nav-block').forEach((el, idx) => {
+                const keys = ['pop', 'gk', 'logic'];
+                el.classList.toggle('active', keys[idx] === g);
+            });
 
-        // Set Color
-        document.documentElement.style.setProperty('--active-color', colors[g]);
+            // Set Color
+            document.documentElement.style.setProperty('--active-color', colors[g]);
 
-        showDiff();
+            showDiff();
         }
 
         function showDiff() {
